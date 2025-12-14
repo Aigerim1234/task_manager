@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Task</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Add Task</h2>
+    <form method="post">
+        <input name="title" placeholder="Task title" required>
+        <input type="date" name="due_date" required>
+        <select name="priority" required>
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+        </select>
+        <select name="category" required>
+            {% for cat in categories %}
+            <option value="{{ cat.id }}">{{ cat.name }}</option>
+            {% endfor %}
+        </select>
+        <button>Add Task</button>
+    </form>
+    <a href="/dashboard">Back</a>
+</div>
+</body>
+</html>
+

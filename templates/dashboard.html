@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>My Tasks</h2>
+
+    <form method="get">
+        <select name="category" onchange="this.form.submit()">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if request.args.get('category', type=int) == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+        </select>
+    </form>
+
+    <form method="post" action="/add_category">
+        <input name="name" placeholder="New Category" required>
+        <button type="submit">Add Category</button>
+    </form>
+
+    <a href="/add">➕ Add Task</a> | <a href="/export">📥 Export Excel</a> | <a href="/logout">Logout</a>
+
+    {% for task in tasks %}
+    <div class="task-card {{ task.priority }}">
+        <div>
+            <strong>{{ task.title }}</strong><br>
+            {% if task.category %}Category: {{ task.category.name }}{% endif %}<br>
+            Priority: {{ task.priority }} | Due: {{ task.due_date }}
+        </div>
+        <a href="/delete/{{ task.id }}">❌</a>
+    </div>
+    {% endfor %}
+</div>
+</body>
+</html>
+
